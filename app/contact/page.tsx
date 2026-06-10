@@ -1,4 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { WaveDivider } from "@/components/decor/WaveDivider";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -23,6 +25,14 @@ const telLinkClasses =
 export default function ContactPage() {
   return (
     <>
+      {/* BreadcrumbList (playbook §5.4) */}
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact" },
+        ])}
+      />
+
       {/* §3.17.1 — H1 + intro. Tone dial 1–2: zero cleverness. */}
       <Section variant="foam">
         <div className="max-w-3xl">

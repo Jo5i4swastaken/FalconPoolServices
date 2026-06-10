@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -44,6 +46,11 @@ const values: { title: string; body: string }[] = [
 export default function AboutPage() {
   return (
     <>
+      {/* BreadcrumbList (playbook §5.4) */}
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About" }])}
+      />
+
       {/* §3.16.1 — H1 + origin framing. The blueprint H1 "The Valley's Pool
           People, Born and Based Here" is shortened: "Born and Based Here" is
           gated on the TODO-CONFIRM ownership story. Sand White band — the

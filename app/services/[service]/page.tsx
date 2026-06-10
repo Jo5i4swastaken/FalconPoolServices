@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section, type SectionVariant } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -192,6 +194,19 @@ export default async function ServicePage({
 
   return (
     <>
+      {/* Service (§5.3 — description is the page's real meta description) +
+          BreadcrumbList (§5.4) + FAQPage (§5.5 — the same Q&A renders
+          visibly in the FaqSection band below) */}
+      <JsonLd data={serviceJsonLd(data, content.metaDescription)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services/" },
+          { name: data.name },
+        ])}
+      />
+      <JsonLd data={faqJsonLd(content.faqs)} />
+
       <Section variant="foam" className="relative overflow-hidden">
         <Bubbles placement="top-right" className="size-28 sm:size-44" />
         <div className="relative max-w-3xl">

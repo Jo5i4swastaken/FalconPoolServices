@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { organizationJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -14,6 +16,7 @@ import { TrustRow } from "@/components/sections/TrustRow";
 import { WhereWeWork } from "@/components/sections/WhereWeWork";
 import { ArrowRightIcon, PhoneIcon } from "@/components/ui/icons";
 import { business, cta } from "@/data/business";
+import { getPostBySlug, postPath, type BlogPost } from "@/data/blog";
 
 // Blueprint §3.1 exact title/meta. TODO-CONFIRM "free" (same gate as the
 // locked cta.quote label).
@@ -47,13 +50,15 @@ const homeCardLines: Record<string, string> = {
   "commercial-pool-service": "HOAs, apartments, and hotels across the Valley.",
 };
 
-// §3.1 S10 launch topics (playbook §8 topics 1/2/4).
-// TODO Phase 5: point to real post slugs instead of /blog/.
+// §3.1 S10 launch topics (playbook §8 topics 1/2/4) — the three real
+// Phase 5 posts, resolved defensively so a renamed slug can't break home.
 const blogTeasers = [
-  "Hard water, hard lessons: what RGV water does to your pool",
-  "Hurricane season pool prep, the Valley way",
-  "Why did my pool turn green overnight?",
-];
+  "rgv-hard-water-pool-guide",
+  "hurricane-season-pool-prep-checklist",
+  "why-rgv-pools-turn-green-summer",
+]
+  .map((slug) => getPostBySlug(slug))
+  .filter((p): p is BlogPost => Boolean(p));
 
 // "McAllen, Edinburg, and Mission" — sourced from data, never hardcoded.
 const cityList = `${business.locationCities.slice(0, -1).join(", ")}, and ${
@@ -67,6 +72,10 @@ const proseLink =
 export default function HomePage() {
   return (
     <>
+      {/* Sitewide Organization node — homepage ONLY (playbook §5.1); every
+          other page's JSON-LD references its @id. No breadcrumb on home. */}
+      <JsonLd data={organizationJsonLd()} />
+
       {/* S1 — Hero (§3.1, ask). No photo assets exist (TODO-CONFIRM photo
           library), so this is a pure CSS/SVG water hero: navy band, aqua
           gradient glows, bubble drift. Orange appears only on the primary
@@ -231,17 +240,17 @@ export default function HomePage() {
           className="mb-10"
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {blogTeasers.map((title) => (
+          {blogTeasers.map((post) => (
             <article
-              key={title}
+              key={post.slug}
               className="card-sheen group relative flex flex-col rounded-wave bg-white p-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-valley-deep"
             >
               <h3 className="grow font-display text-display-sm text-falcon-navy">
                 <Link
-                  href="/blog/"
+                  href={postPath(post)}
                   className="after:absolute after:inset-0 focus-visible:outline-none"
                 >
-                  {title}
+                  {post.title}
                 </Link>
               </h3>
               <span className="mt-4 inline-flex items-center gap-1.5 font-bold text-valley-deep transition-colors duration-150 group-hover:text-falcon-navy">
@@ -251,6 +260,11 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+        <p className="mt-10 text-center">
+          <Link href="/blog/" className={proseLink}>
+            Browse all Valley pool tips
+          </Link>
+        </p>
       </Section>
       <WaveDivider crest="left" from="foam" to="navy" />
 

@@ -13,6 +13,7 @@ export function pageMetadata({
   description,
   path,
   titleAbsolute = false,
+  article,
 }: {
   /** Title WITHOUT the brand suffix, e.g. "Pool Cleaning Service in McAllen, TX" */
   title: string;
@@ -22,6 +23,10 @@ export function pageMetadata({
   /** Use `title` verbatim — for the few blueprint titles that carry their
    *  own brand placement (about, contact) and would double the suffix. */
   titleAbsolute?: boolean;
+  /** Blog posts only: switches openGraph to `type: "article"` with
+   *  published/modified timestamps (mirrors the BlogPosting JSON-LD dates).
+   *  Omitted → `type: "website"`, exactly as before (backward compatible). */
+  article?: { publishedTime: string; modifiedTime?: string };
 }): Metadata {
   const fullTitle = titleAbsolute ? title : `${title} | ${business.name}`;
   return {
@@ -38,7 +43,15 @@ export function pageMetadata({
       url: path,
       siteName: business.name,
       locale: "en_US",
-      type: "website",
+      // og:type article for blog posts (Next Metadata supports the article
+      // timestamps only under type "article"), website everywhere else.
+      ...(article
+        ? {
+            type: "article",
+            publishedTime: article.publishedTime,
+            modifiedTime: article.modifiedTime,
+          }
+        : { type: "website" }),
     },
     twitter: {
       card: "summary_large_image",

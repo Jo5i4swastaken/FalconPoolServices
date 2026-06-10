@@ -5,6 +5,8 @@
  * draft. The guarantee name/promise source from data/business.ts only.
  */
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -58,6 +60,15 @@ const terms: string[] = [
 export default function GuaranteePage() {
   return (
     <>
+      {/* BreadcrumbList (playbook §5.4) — name matches the visible H1.
+          No FAQPage here: this page renders no FaqSection (§5.5 rule). */}
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: business.guarantee.name },
+        ])}
+      />
+
       {/* §3.12.1 — hero: bold promise up top (tone dial 3). The blueprint's
           "no contracts hold you here" clause is dropped — TODO-CONFIRM the
           no-contract policy before any mention ships. */}

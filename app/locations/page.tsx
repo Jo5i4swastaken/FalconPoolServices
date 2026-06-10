@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -31,6 +33,14 @@ export const metadata = pageMetadata({
 export default function LocationsPage() {
   return (
     <>
+      {/* BreadcrumbList (playbook §5.4) */}
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Locations" },
+        ])}
+      />
+
       <Section variant="foam" className="relative overflow-hidden">
         <Bubbles placement="top-right" className="size-28 sm:size-44" />
         <div className="relative max-w-3xl">

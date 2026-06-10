@@ -1,4 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -42,6 +44,14 @@ const cardLines: Record<string, string> = {
 export default function ServicesPage() {
   return (
     <>
+      {/* BreadcrumbList (playbook §5.4) */}
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services" },
+        ])}
+      />
+
       {/* §3.2.1 — H1 + intro */}
       <Section variant="foam" className="relative overflow-hidden">
         <Bubbles placement="top-right" className="size-28 sm:size-44" />

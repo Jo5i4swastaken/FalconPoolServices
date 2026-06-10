@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { localBusinessJsonLd } from "@/lib/jsonld";
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  localBusinessJsonLd,
+} from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Bubbles } from "@/components/decor/Bubbles";
@@ -15,6 +20,8 @@ import { MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 import { business, cta } from "@/data/business";
 import { locations, getLocation } from "@/data/locations";
 import { getLocationContent } from "@/data/locationContent";
+import { getPostsForCity } from "@/data/blog";
+import { PostCard } from "@/components/blog/PostCard";
 
 export const dynamicParams = false;
 
@@ -49,7 +56,6 @@ export async function generateMetadata({
  * §3.14 blocks intentionally absent until confirmed (TODO-CONFIRM):
  * street address / hours / per-city map (no physical location facts),
  * "Meet the team" (no names/photos), reviews (none real — never fabricate).
- * BreadcrumbList JSON-LD ships with the Phase 5 sitewide schema pass.
  */
 export default async function CityPage({
   params,
@@ -61,21 +67,29 @@ export default async function CityPage({
   const content = getLocationContent(city);
   if (!data || !content) notFound();
 
-  const jsonLd = JSON.stringify(localBusinessJsonLd(data, content))
-    // Escape "<" so the inline script can never be broken out of.
-    .replace(/</g, "\\u003c");
+  // City-relevant posts (playbook §6 improvement b: location pages link to
+  // local blog content — a tactic Poolwerx doesn't use). Capped at 3 cards.
+  const cityPosts = getPostsForCity(data.slug).slice(0, 3);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      {/* LocalBusiness (§5.2) + BreadcrumbList (§5.4, mirrors the visible
+          crumb below) + FAQPage (§5.5 — the same Q&A renders in FaqSection) */}
+      <JsonLd data={localBusinessJsonLd(data, content)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Locations", path: "/locations/" },
+          { name: `${data.city}, ${data.state}` },
+        ])}
       />
+      <JsonLd data={faqJsonLd(content.faqs)} />
 
       <Section variant="foam" className="relative overflow-hidden">
         <Bubbles placement="top-right" className="size-28 sm:size-44" />
         <div className="relative max-w-3xl">
-          {/* Visible breadcrumb (playbook §1.6); schema version in Phase 5 */}
+          {/* Visible breadcrumb (playbook §1.6); BreadcrumbList JSON-LD
+              above mirrors this trail */}
           <nav aria-label="Breadcrumb" className="text-sm text-charcoal/70">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
@@ -180,14 +194,38 @@ export default async function CityPage({
       </Section>
       <WaveDivider crest="right" from="white" to="foam" />
 
+      {/* City-relevant blog reading (playbook §6 improvement b) */}
+      {cityPosts.length > 0 && (
+        <>
+          <Section variant="foam">
+            <SectionHeading
+              title={`Pool care reading for ${data.city}`}
+              sub="From the Falcon blog — written for Valley water, Valley heat, and Valley storms."
+              center
+              className="mb-10"
+            />
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {cityPosts.map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </Section>
+          <WaveDivider crest="left" from="foam" to="white" />
+        </>
+      )}
+
       {/* Cross-links to the two sibling city pages (§3.14 anatomy) */}
-      <Section variant="foam">
+      <Section variant={cityPosts.length > 0 ? "white" : "foam"}>
         <WhereWeWork
           heading="Our other Valley locations"
           exclude={data.slug}
         />
       </Section>
-      <WaveDivider crest="left" from="foam" to="navy" />
+      <WaveDivider
+        crest={cityPosts.length > 0 ? "right" : "left"}
+        from={cityPosts.length > 0 ? "white" : "foam"}
+        to="navy"
+      />
 
       <CtaBand
         title={`Ready for a clear pool in ${data.city}?`}

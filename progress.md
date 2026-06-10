@@ -167,3 +167,62 @@
   extend lib/jsonld.ts (streetAddress, geo, hours). Rich Results validation here was
   structural (script-asserted; no Google API in CI) — run the live test at
   search.google.com/test/rich-results on the deployed URLs as a launch step.
+
+## 2026-06-10 — Phase 5: Build Blog & Sitewide SEO Infrastructure (Gonzalo) — COMPLETE
+- Based work on Héctor's Phase 4 checkpoint `63a037d` (worktree was created from the
+  research commit; moved HEAD forward before building — same situation Phases 3/4 hit).
+- Team: Content Creator (6 starter posts) ∥ Frontend Developer (blog UI) ∥ SEO Specialist
+  (JSON-LD/sitemaps/robots/meta), disjoint file ownership; I (Gonzalo) defined the
+  data/blog.ts schema contract up front, then integrated, verified, and committed.
+  (Note: first Content Creator run died on an API socket error before writing; respawned
+  clean — no escalation needed.)
+- **Blog system** (file-based TS content, matching the serviceContent/locationContent
+  pattern — no new deps):
+  - `data/blog.ts` — taxonomy (maintenance / water-quality / seasonal / equipment / local
+    per blueprint §3.15), BlogPost schema, team-byline author entity (TODO-CONFIRM a real
+    named human author for E-E-A-T, playbook §5.6), lookup helpers.
+  - `data/blogContent.ts` — 6 original posts (playbook §8 topics 1/2/3/4/5/13; ~900–1,100
+    words each): hard water, hurricane prep (featured — in season), post-storm recovery,
+    green-pool summer, McAllen cost guide, filter-cleaning cadence. Cost figures appear
+    ONLY as published Texas market ranges explicitly framed "not our rate card"; zero
+    invented Falcon facts; zero Poolwerx copy/branding (grep-verified in out/).
+  - `/blog/` index per blueprint §3.15 (H1 "Valley Pool Know-How", featured slot,
+    client-side category filter — no thin archive pages) + `/blog/{category}/{slug}/`
+    template (breadcrumb, byline, inline-link renderer, FAQ band, related posts, CtaBand).
+    Held back pending TODO-CONFIRM: posting-cadence claim, newsletter capture.
+- **SEO infrastructure** (playbook §1.1/§1.2/§2/§5/§9):
+  - robots.txt (disallow /thank-you/ only) + sitemap.xml INDEX → sitemap-pages.xml (15
+    URLs) / sitemap-locations.xml (4) / sitemap-blog.xml (6, with lastmod). All from
+    `lib/routes.ts` route inventory; /thank-you/ excluded (it stays noindexed).
+  - lib/jsonld.ts builders + `components/seo/JsonLd.tsx`: Organization (home, @id
+    `{domain}/#organization` — matches the Phase 4 parentOrganization refs), Service ×8,
+    BlogPosting ×6, FAQPage on every page that visibly renders FaqSection (services,
+    cities, posts), BreadcrumbList on every page below home. Unconfirmed fields OMITTED
+    (logo, sameAs, author person, images) with inline TODO-CONFIRM comments.
+  - lib/seo.ts: optional `article` param → og:type article + published/modified times on
+    posts. Canonical + OG/Twitter confirmed present on every page.
+- **Internal linking pass** (playbook §6): homepage S10 teasers now link the 3 real launch
+  posts + "Browse all" link; every post carries 2 in-body service links + ≥1 location link
+  (spread: McAllen ×2, Edinburg ×2, Mission ×3) + 3 related posts; city pages gained a
+  "Pool care reading for {City}" band (§6 improvement b — Poolwerx doesn't do this) fed by
+  the posts' `cities` tags. No orphan pages.
+- **Verified** (scripted against out/): build clean, 34 routes; 0 broken internal links
+  across all 28 HTML pages; all JSON-LD parses with 0 errors and no TODO strings; sitemap
+  covers every indexable route (and nothing stale); canonicals self-referencing sitewide;
+  thank-you noindexed + sitemap-excluded; no Poolwerx phrases in output.
+- **Escalation boundaries hit:** none. Analytics/GSC need accounts — left as existing
+  TODO notes (GA4 events on MobileCallBar, GSC submission at launch); nothing blocked.
+  Domain remains the centralized placeholder `data/business.ts` `domain` (TODO-CONFIRM) —
+  all absolute URLs (sitemaps, JSON-LD, canonicals) derive from it, one-line fix later.
+- **What QA (Phase 6) should check:**
+  - Run titles/meta against playbook §3 templates; spot-validate JSON-LD in the Rich
+    Results Test format (Organization/home, LocalBusiness/city, Service+FAQPage/service,
+    BlogPosting+FAQPage+BreadcrumbList/post). Structural validation here was scripted;
+    live Rich Results runs need the deployed URL.
+  - Blog index category filter (client component) — keyboard/aria-pressed behavior, and
+    the index with JS disabled (cards are prerendered; filter is enhancement-only).
+  - Readability/responsive pass on long post pages (max-w-3xl column) + PostCard reuse on
+    city pages ("Pool care reading" band).
+  - Confirm no invented facts slipped into post copy (especially the cost post's market
+    ranges) and that "Beat the Heat"/Poolwerx phrasing stays absent after any copy edits.
+  - sitemap lastmod only on blog posts (deliberate — don't fake dates elsewhere).
