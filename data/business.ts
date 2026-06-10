@@ -36,6 +36,20 @@ export const business = {
   /** TODO-CONFIRM: same-day callback promise (blueprint §3.0). Fallback copy
    *  "within one business day" is ALSO unconfirmed. */
   callbackPromise: "calls you back the same business day",
+  /** The named risk-reversal guarantee (blueprint §3.12). The NAME is final
+   *  (original, no competitor echo). TODO-CONFIRM: terms, remedies, and the
+   *  promise itself need ownership + legal sign-off before launch — every
+   *  guarantee mention sitewide must source from this object. */
+  guarantee: {
+    name: "The Falcon Clear-Water Guarantee",
+    promise:
+      "If your water isn't clear and swim-ready, we make it right — on us.",
+  },
+  /** TODO-CONFIRM: static-friendly form service endpoint (e.g. Formspree
+   *  https://formspree.io/f/{id}) — no backend exists for the static export.
+   *  null = not configured; the contact form falls back to click-to-call
+   *  instead of pretending to submit. */
+  formEndpoint: null as string | null,
 } as const;
 
 /**

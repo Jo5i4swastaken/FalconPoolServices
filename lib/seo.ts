@@ -12,14 +12,18 @@ export function pageMetadata({
   title,
   description,
   path,
+  titleAbsolute = false,
 }: {
   /** Title WITHOUT the brand suffix, e.g. "Pool Cleaning Service in McAllen, TX" */
   title: string;
   description: string;
   /** Path with trailing slash, e.g. "/services/pool-cleaning/" */
   path: string;
+  /** Use `title` verbatim — for the few blueprint titles that carry their
+   *  own brand placement (about, contact) and would double the suffix. */
+  titleAbsolute?: boolean;
 }): Metadata {
-  const fullTitle = `${title} | ${business.name}`;
+  const fullTitle = titleAbsolute ? title : `${title} | ${business.name}`;
   return {
     // `absolute` bypasses the root layout's title.template — the brand
     // suffix is appended here, and the template would double it.

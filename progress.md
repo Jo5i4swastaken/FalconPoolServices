@@ -68,3 +68,51 @@
     for Phase 5 in MobileCallBar.tsx.
   - Guarantee page terms, pricing, email/addresses remain TODO-CONFIRM — build copy with
     placeholders from data/business.ts, never invent facts.
+
+## 2026-06-10 — Phase 3: Build Core Pages & Service Pages (Salvador) — COMPLETE
+- Based work on Esteban's scaffold commit `fac1556` (worktree was created from the earlier
+  research commit; fast-forwarded before building).
+- Built with real blueprint copy (§3.1–3.12, §3.16–3.17): homepage, services hub,
+  all 8 service pages, /guarantee/, /about/, /contact/, plus /thank-you/ (noindex,
+  form-success target). 23 routes export; all 200 over a static server; unknown path → 404.
+- Foundation I built first (stable APIs for the team): `data/serviceContent.ts` (full page
+  copy per service, schema + conventions header), `data/plans.ts` (GLIDE/SOAR/APEX, NO
+  price field on purpose), `business.guarantee` + `business.formEndpoint` in data/business.ts,
+  12 new §4.6 icons, and `components/sections/` (SectionHeading, CtaBand, HowItWorks,
+  FaqSection, ServiceCards, Plans teaser/comparison, GuaranteeBand, TrustRow, WhereWeWork).
+- Team: Content Creator (7 service copy entries from blueprint §3.5–3.11) + Frontend
+  Developer (homepage) + Frontend Developer (about/contact/thank-you/guarantee), run in
+  parallel with disjoint file ownership; I did integration, polish, and verification.
+- **Copy gating decisions (the conventions live atop data/serviceContent.ts):** the string
+  "TODO-CONFIRM" never renders; unconfirmed facts are OMITTED with `// TODO-CONFIRM` code
+  comments at the omission site. Specifically held back: all prices/fees/timelines (plans
+  ship quote-only), photo service reports, "no contracts", equipment brand names,
+  certifications, founder/team story, homepage testimonials (none real → section omitted),
+  before/after photo features (no photo library → text bands), Spanish hooks (gated on
+  `business.seHablaEspanol`, currently false — flipping it ships the contact-page line).
+- Contact form: accessible client component; POSTs to `business.formEndpoint`
+  (Formspree-style, `_next` → /thank-you/) when set; endpoint is null today, so submit
+  shows an honest click-to-call fallback — no fake success.
+- Verified: build + tsc clean; zero "TODO-CONFIRM"/lorem/Poolwerx strings in exported HTML;
+  titles/metas/canonicals match blueprint §3 exact strings (about/contact use
+  `titleAbsolute` — new option on `pageMetadata`); 4–9 click-to-call tel links per page
+  (header, footer, mobile bar, heroes, CTAs); commercial page uses "Request a Commercial
+  Quote"; every internal href resolves (23 unique, 0 broken).
+- **What Phase 4 (Héctor, locations) needs to know:**
+  - `WhereWeWork` (components/sections) renders the 3 city cards sitewide — city pages it
+    links to are still placeholders. `data/locations.ts` blurbs now carry the §3.13 hooks.
+  - Reuse the band pattern from `app/services/[service]/page.tsx` (Section + WaveDivider
+    alternation) and the shared sections (FaqSection, HowItWorks, CtaBand, TrustRow).
+  - City-page copy deck is blueprint §3.13–3.14; same TODO-CONFIRM conventions apply
+    (no ZIP lists, no neighborhood coverage claims, no team blocks until confirmed).
+- **What Phase 5 (Gonzalo, blog/SEO) needs to know:**
+  - Homepage S10 blog teaser cards all point to /blog/ — swap real post slugs (TODO comment
+    in app/page.tsx). Launch topics match playbook §8 topics 1/2/4.
+  - FAQPage JSON-LD: feed from `data/serviceContent.ts` `faqs` (FaqSection renders visibly).
+  - /thank-you/ is noindexed — exclude from sitemap.xml. GA4 events on MobileCallBar still
+    TODO (Phase 2 note). `pageMetadata` now supports `titleAbsolute` for self-suffixed titles.
+  - /privacy-policy/ is still a placeholder — it was not in Phase 3 scope (blueprint §3.18
+    gates it on legal review); flag for Phase 6/CTO.
+- **For CTO review (Phase 6):** /guarantee/ ships DRAFT terms (whole page gated on open
+  item #3 — ownership/legal sign-off); plan tier scopes and the 8-service list remain
+  industry-standard placeholders pending the real service list/rate card.

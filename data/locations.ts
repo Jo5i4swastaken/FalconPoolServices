@@ -14,7 +14,7 @@ export type Location = {
   state: "TX";
   /** City-center coordinates for the RGV map (Phase 4) — not an address */
   coords: { lat: number; lng: number };
-  /** Placeholder teaser; Phase 3/4 replaces with blueprint §3.14 copy */
+  /** City one-liner (blueprint §3.13 card hooks) */
   blurb: string;
 };
 
@@ -24,21 +24,24 @@ export const locations: Location[] = [
     city: "McAllen",
     state: "TX",
     coords: { lat: 26.2034, lng: -98.23 },
-    blurb: "Pool service in McAllen and surrounding neighborhoods.",
+    blurb:
+      "From north McAllen subdivisions to long-established neighborhoods — weekly care that survives August.",
   },
   {
     slug: "edinburg",
     city: "Edinburg",
     state: "TX",
     coords: { lat: 26.3017, lng: -98.1633 },
-    blurb: "Pool service in Edinburg and surrounding neighborhoods.",
+    blurb:
+      "Fast-growing city, brand-new pools — we keep them from learning bad habits.",
   },
   {
     slug: "mission",
     city: "Mission",
     state: "TX",
     coords: { lat: 26.2159, lng: -98.3253 },
-    blurb: "Pool service in Mission and surrounding neighborhoods.",
+    blurb:
+      "Sharyland to the citrus groves' edge — pool care under all those mature trees.",
   },
 ];
 
