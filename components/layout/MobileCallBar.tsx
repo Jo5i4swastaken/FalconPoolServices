@@ -26,14 +26,16 @@ export function MobileCallBar() {
   // suppress the bar while a form input has focus (keyboard open).
   return (
     <div
-      aria-hidden={!visible}
+      // `inert` removes the hidden bar from focus order AND the a11y tree in
+      // one shot (no aria-hidden + per-link tabIndex juggling, which audit
+      // tools flag as focusable-inside-aria-hidden).
+      inert={!visible}
       className={`fixed inset-x-0 bottom-0 z-50 flex shadow-header transition-transform duration-300 ease-water lg:hidden ${
         visible ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
     >
       <a
         href={business.phone.href}
-        tabIndex={visible ? undefined : -1}
         className="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] w-3/5 items-center justify-center gap-2 bg-sunset-orange pb-[env(safe-area-inset-bottom)] font-bold text-charcoal focus-visible:outline-splash-aqua"
       >
         <PhoneIcon className="size-5" />
@@ -41,7 +43,6 @@ export function MobileCallBar() {
       </a>
       <Link
         href="/contact/"
-        tabIndex={visible ? undefined : -1}
         className="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] w-2/5 items-center justify-center bg-falcon-navy pb-[env(safe-area-inset-bottom)] font-bold text-white focus-visible:outline-splash-aqua"
       >
         {cta.quoteShort}

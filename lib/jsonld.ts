@@ -179,7 +179,17 @@ export function blogPostingJsonLd(post: BlogPost): Record<string, unknown> {
     // confirmed, the team byline as an Organization is the only honest
     // author node; never invent a person (data/blog.ts blogAuthor).
     author: { "@type": blogAuthor.schemaType, name: blogAuthor.name },
-    publisher: { "@id": `${business.domain}/#organization` },
+    // Inline name/url (not a bare @id ref): the Organization node lives only
+    // on the homepage, so validators reading the post page alone can't
+    // resolve the reference — they require publisher.name on the spot.
+    // TODO-CONFIRM logo — OMITTED here for the same reason it is omitted in
+    // organizationJsonLd(): no logo asset exists yet.
+    publisher: {
+      "@type": "Organization",
+      "@id": `${business.domain}/#organization`,
+      name: business.name,
+      url: `${business.domain}/`,
+    },
     // Category display name (data/blog.ts registry), e.g. "Seasonal & Storms".
     articleSection: getCategory(post.category)?.name ?? post.category,
     // TODO-CONFIRM image — OMITTED: no featured-image assets exist yet

@@ -27,34 +27,36 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         )}
       </button>
 
-      {open && (
-        <div
-          id="mobile-nav"
-          className="absolute inset-x-0 top-full border-t border-white/10 bg-falcon-navy shadow-header"
-        >
-          <nav aria-label="Main" className="flex flex-col px-4 py-3">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-pebble px-3 py-3 font-semibold text-white/90 transition-colors duration-150 hover:bg-white/10 hover:text-splash-aqua"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex flex-col gap-3 px-7 pt-1 pb-6">
-            <Button variant="primary" href="/contact/">
-              {cta.quote}
-            </Button>
-            <Button variant="secondary" href={business.phone.href}>
-              <PhoneIcon className="size-4" />
-              {cta.call}
-            </Button>
-          </div>
+      {/* Always in the DOM so aria-controls always resolves; `hidden` (not
+          conditional render) keeps the toggle/panel ARIA relationship valid
+          when closed. */}
+      <div
+        id="mobile-nav"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-t border-white/10 bg-falcon-navy shadow-header"
+      >
+        <nav aria-label="Main" className="flex flex-col px-4 py-3">
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="rounded-pebble px-3 py-3 font-semibold text-white/90 transition-colors duration-150 hover:bg-white/10 hover:text-splash-aqua"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex flex-col gap-3 px-7 pt-1 pb-6">
+          <Button variant="primary" href="/contact/">
+            {cta.quote}
+          </Button>
+          <Button variant="secondary" href={business.phone.href}>
+            <PhoneIcon className="size-4" />
+            {cta.call}
+          </Button>
         </div>
-      )}
+      </div>
     </div>
   );
 }
