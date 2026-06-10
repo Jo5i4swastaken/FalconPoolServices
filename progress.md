@@ -33,3 +33,38 @@
     launch copy is final (pricing display, guarantee terms, callback promise, Spanish staffing).
 - Note: SEO Specialist agent hit a session limit after writing its file; content verified
   intact (one stray-character typo fixed in review).
+
+## 2026-06-10 — Phase 2: Scaffold Site & Pool-Themed Design System (Esteban) — COMPLETE
+- Scaffolded Next.js 15 (App Router) + Tailwind CSS v4, static export (`output: "export"`,
+  `trailingSlash: true` per playbook §2). Build exports 20 HTML routes — the full blueprint
+  sitemap (home, services hub + 8 service pages, guarantee, locations + 3 city pages, blog,
+  about, contact, privacy-policy, 404).
+- Central data files per Placeholder Policy: `data/business.ts` (facts + locked CTA labels +
+  TODO-CONFIRM placeholders; `seHablaEspanol: false` gate), `data/services.ts`,
+  `data/locations.ts` (city-center coords for the Phase 4 map — NOT addresses).
+- Team: UI Designer agent (tokens, Nunito/Nunito Sans via next/font, Button/Container/Section,
+  Header/Footer/MobileCallBar, icons) → Whimsy Injector agent (WaveDivider, Bubbles,
+  DropletStep, DiveArc, FalconEmptyPool 404, `ripple` + `card-sheen` utilities). I (Esteban)
+  did scaffold, data/SEO plumbing, and the Brand Guardian/verification pass.
+- Verified: `npm run build` zero errors; all routes 200 over a local static server, unknown
+  path → themed 404; 3 click-to-call tel links on every page (header/footer/mobile bar);
+  grep confirms no business fact rendered outside `data/`; no "español" copy ships while
+  unconfirmed; all motion behind a global prefers-reduced-motion kill switch.
+- Fixed during review: doubled "| Falcon Pool Services" title suffix on subpages
+  (layout title.template stacking on the helper's suffix → `pageMetadata` now emits an
+  absolute title); hardcoded phone/city facts in page metadata moved to `data/` imports.
+- Design deviations from blueprint §4.1 (accessibility, documented in globals.css): primary
+  CTAs use charcoal-on-orange text (white fails WCAG AA at ~2.7:1); added derived shades
+  `valley-deep` (AA link blue) and `navy-deep` (hover) — the 8 canonical tokens unchanged.
+- **What Phase 3 (Salvador, core pages) needs to know:**
+  - Read README.md "Design system" + "Rules for later phases" — tokens, component APIs,
+    and the 4 locked CTA labels (`cta` in data/business.ts) are all documented there.
+  - Replace `PagePlaceholder` usages with real content per blueprint §3; pages already
+    export correct `pageMetadata()` — keep titles/descriptions per playbook §3 formulas.
+  - Use `Section` variants (white/foam/sand/navy) + `WaveDivider` to alternate bands;
+    `card-sheen` utility is ready for service cards; `DropletStep` for the 3-step module;
+    illustrated falcon budget: 404 (used) + form success + blog empty state ONLY.
+  - GA4 events for the call bar and the call-bar keyboard suppression are flagged TODO
+    for Phase 5 in MobileCallBar.tsx.
+  - Guarantee page terms, pricing, email/addresses remain TODO-CONFIRM — build copy with
+    placeholders from data/business.ts, never invent facts.
