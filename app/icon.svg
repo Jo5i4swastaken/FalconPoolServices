@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Favicon: the header wordmark's droplet mark (components/ui/icons.tsx
+       DropletIcon) on falcon-navy — interim brand mark until a real logo
+       asset is confirmed (TODO-CONFIRM, blueprint §4.2). -->
+  <rect width="32" height="32" rx="7" fill="#13405e"/>
+  <path d="M16 6c4.66 5.6 8 9.86 8 14a8 8 0 0 1-16 0c0-4.14 3.34-8.4 8-14Z"
+        fill="none" stroke="#4fc9e8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M11.5 20.5a4.5 4.5 0 0 0 3 4.2" fill="none" stroke="#f4793b"
+        stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/*
+ * Falcon Pool Services design tokens — research/site-blueprint.md §4.1.
+ * Rule: sunset tones are precious — CTAs and small accents only (>~10%
+ * orange on a page = too much). Verify WCAG AA on all text/background pairs.
+ */
+@theme {
+  /* Blueprint §4.1 palette — the 8 canonical colors. Do not alter. */
+  --color-falcon-navy: #13405e;
+  --color-valley-blue: #1b7fb4;
+  --color-splash-aqua: #4fc9e8;
+  --color-pool-foam: #eaf7fb;
+  --color-sunset-orange: #f4793b;
+  --color-sunset-coral: #f25c54;
+  --color-sand-white: #fbf7f0;
+  --color-charcoal: #2b2f33;
+
+  /* Derived shades, not new brand colors:
+     - valley-deep: Valley Blue darkened for link/text use on white & foam.
+       Raw #1b7fb4 on white is ~4.4:1 (fails WCAG AA for normal text);
+       #156a96 passes at ~6:1 while reading as the same brand blue.
+     - navy-deep: one step darker than Falcon Navy for hover/active surfaces. */
+  --color-valley-deep: #156a96;
+  --color-navy-deep: #0c2c42;
+
+  /* Display type scale (headings use the display face — see @theme inline) */
+  --text-display-xl: 3.25rem;
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-xl--font-weight: 800;
+  --text-display-lg: 2.5rem;
+  --text-display-lg--line-height: 1.12;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 800;
+  --text-display: 2rem;
+  --text-display--line-height: 1.18;
+  --text-display--letter-spacing: -0.015em;
+  --text-display--font-weight: 800;
+  --text-display-sm: 1.5rem;
+  --text-display-sm--line-height: 1.25;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-display-sm--font-weight: 700;
+
+  /* Radii — rounded, watery feel */
+  --radius-pebble: 0.75rem;
+  --radius-wave: 1.25rem;
+
+  /* Shadows — navy-tinted and soft; never harsh black */
+  --shadow-card: 0 1px 2px rgb(19 64 94 / 0.06), 0 4px 14px rgb(19 64 94 / 0.08);
+  --shadow-card-hover: 0 4px 8px rgb(19 64 94 / 0.08), 0 14px 28px rgb(19 64 94 / 0.14);
+  --shadow-header: 0 2px 12px rgb(19 64 94 / 0.18);
+
+  --ease-water: cubic-bezier(0.25, 0.6, 0.3, 1);
+
+  /* §4.4(5): nav phone icon pulses twice per page load, then static —
+     finite iteration count on purpose; looping pulses read as spam. */
+  --animate-phone-pulse: phone-pulse 1.4s ease-in-out 2;
+
+  @keyframes phone-pulse {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.15) rotate(-8deg);
+    }
+  }
+
+  /* Decorative bubble drift (components/decor/Bubbles.tsx) — a few px of
+     vertical bob, slow enough to read as water, not motion. The global
+     prefers-reduced-motion block below stops it. */
+  --animate-bubble-float: bubble-float 9s ease-in-out infinite;
+
+  @keyframes bubble-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* §4.4(1) water-ripple on CTA press: 250ms radial that expands instantly on
+   :active and fades on release (opacity transitions only on the way out).
+   CSS-only by design — no JS ripple library. Applied to Button's solid
+   variants; safe on any rounded element. */
+@utility ripple {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at center,
+      rgb(255 255 255 / 0.45) 0%,
+      transparent 65%
+    );
+    opacity: 0;
+    transform: scale(0.3);
+    transition:
+      opacity 0.25s var(--ease-water),
+      transform 0.25s var(--ease-water);
+    pointer-events: none;
+  }
+
+  &:active::after {
+    opacity: 1;
+    transform: scale(1.6);
+    /* press feedback must be instant; the 250ms transition runs on release */
+    transition: transform 0.25s var(--ease-water), opacity 0s;
+  }
+}
+
+/* §4.4(2) wet-sheen card hover for Phase 3 service cards: 4px lift on the
+   existing card shadow tokens plus one faint aqua gradient sweep. */
+@utility card-sheen {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.3s var(--ease-water),
+    box-shadow 0.3s var(--ease-water);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      color-mix(in srgb, var(--color-splash-aqua) 16%, transparent) 50%,
+      transparent 65%
+    );
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+
+    &::before {
+      transform: translateX(110%);
+      transition: transform 0.6s var(--ease-water);
+    }
+  }
+}
+
+/* Fonts load via next/font in app/layout.tsx (self-hosted in the static
+   export, font-display: swap). `inline` so utilities resolve the runtime
+   CSS variables set on <html>. */
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: white;
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+
+  /* Reserve space for the fixed mobile call bar (§4.7) below lg so it never
+     covers footer content. */
+  @media (max-width: 1023px) {
+    body {
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--color-falcon-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-valley-deep);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-splash-aqua);
+    color: var(--color-falcon-navy);
+  }
+}
+
+/* All animation honors prefers-reduced-motion (blueprint §4.4). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
