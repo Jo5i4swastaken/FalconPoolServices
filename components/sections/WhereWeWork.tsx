@@ -11,14 +11,24 @@ import { locations } from "@/data/locations";
  */
 export function WhereWeWork({
   heading = "Where we work",
+  exclude,
 }: {
   heading?: string;
+  /** City-page cross-links (§3.14): omit the current city by slug */
+  exclude?: string;
 }) {
+  const list = exclude
+    ? locations.filter((l) => l.slug !== exclude)
+    : locations;
   return (
     <div>
       <SectionHeading title={heading} center />
-      <div className="mt-10 grid gap-6 sm:grid-cols-3">
-        {locations.map((location) => (
+      <div
+        className={`mt-10 grid gap-6 ${
+          list.length === 2 ? "mx-auto max-w-3xl sm:grid-cols-2" : "sm:grid-cols-3"
+        }`}
+      >
+        {list.map((location) => (
           <article
             key={location.slug}
             className="card-sheen group relative flex flex-col rounded-wave bg-white p-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-valley-deep"

@@ -116,3 +116,54 @@
 - **For CTO review (Phase 6):** /guarantee/ ships DRAFT terms (whole page gated on open
   item #3 — ownership/legal sign-off); plan tier scopes and the 8-service list remain
   industry-standard placeholders pending the real service list/rate card.
+
+## 2026-06-10 — Phase 4: Build Locations Finder & Local SEO Pages (Héctor) — COMPLETE
+- Based work on Salvador's Phase 3 checkpoint `6da8692` (worktree was created from the
+  research commit; moved HEAD forward before building, same situation Phase 3 hit).
+- Built per blueprint §3.13–3.14 + playbook §1.6–1.7/§5.2:
+  - `/locations/` — finder hub: H1 "Pool Service Across the Rio Grande Valley", three rich
+    city cards (blurb + phone + Learn More), the RGV-bounded map, "Also serving" band with
+    the confirmed serviceAreaCities chips.
+  - `components/locations/RgvMap.tsx` — Leaflet 1.9.4 + OpenStreetMap (NO API keys/paid
+    services). Facade-loaded via IntersectionObserver (zero CLS, fixed height), maxBounds
+    locked to the Valley (viscosity 1.0, zoom 9–14), scroll-wheel zoom off, brand divIcon
+    pins (navy/aqua — orange stays CTA-only), popups with Learn More + click-to-call,
+    `relative z-0 isolate` so Leaflet's z-1000 panes never cover the sticky z-40 header,
+    prefers-reduced-motion disables map animations.
+  - `/locations/{mcallen,edinburg,mission}/` — full §3.14 anatomy: breadcrumb, unique
+    localized intro (~3 paragraphs each), service-location chip (phone-only NAP), curated
+    per-city ServiceGrid, "Areas we serve near {City}" chips, 3-question city FAQ,
+    sibling-city cross-links (WhereWeWork gained an `exclude` prop), city CtaBand.
+  - `data/locationContent.ts` — gated city copy deck (conventions header extends the
+    Phase 3 rules: no base-location claims, no rental/snowbird/add-on offerings, no
+    neighborhood coverage promises, no ZIPs; every omission has a `// TODO-CONFIRM`).
+  - `lib/jsonld.ts` — `localBusinessJsonLd()`: HomeAndConstructionBusiness per city,
+    unique `@id`, `+1-956-677-5087`, locality-only PostalAddress (NO streetAddress/
+    postalCode), areaServed = city + confirmed nearby towns, parentOrganization
+    `{domain}/#organization`. geo/image/hours/priceRange/ratings all OMITTED (geo
+    deliberately: we only hold city-center coords, not a business position).
+- Team: Frontend Developer (RgvMap + leaflet dep) ∥ SEO Specialist (locationContent +
+  jsonld), disjoint file ownership; I (Héctor) built both pages, integrated, verified.
+- Verified: tsc + build clean (23 routes); zero TODO-CONFIRM/placeholder strings in out/;
+  all 24 internal hrefs resolve; JSON-LD on all 3 city pages parses and contains no
+  unconfirmed field (scripted assertion); headless-browser check (playwright-core +
+  cached Chromium): map initializes with exactly 3 pins, OSM tiles + attribution load,
+  McAllen popup opens with working /locations/mcallen/ link, zero page errors; full-page
+  city screenshot reviewed; 14–18 tel: links per locations page.
+- Nav/footer/homepage links to locations existed since Phase 2/3 — verified, not changed.
+- **What Phase 5 (Gonzalo, blog/SEO) needs to know:**
+  - The homepage Organization JSON-LD must use `@id` = `${business.domain}/#organization`
+    — the three city LocalBusiness nodes already reference it via parentOrganization
+    (comment in lib/jsonld.ts). Put new builders in lib/jsonld.ts alongside it.
+  - City-page FAQPage schema: feed from `data/locationContent.ts` `faqs` (rendered
+    visibly via FaqSection, same pattern as services).
+  - BreadcrumbList JSON-LD: city pages render a visible breadcrumb (Home > Locations >
+    City) awaiting the Phase 5 schema version; the locations index has none.
+  - sitemap-locations.xml: /locations/ + 3 city pages, all trailing-slash.
+  - Blog post "find a location" CTAs should link city pages directly (playbook §1.8).
+- **For CTO review (Phase 6):** map pins sit on PUBLIC city-center coordinates (documented
+  in data/locations.ts) — they assert "we serve this city", not an address; once real
+  addresses/hours exist, fill data/business.ts + locationContent omission comments and
+  extend lib/jsonld.ts (streetAddress, geo, hours). Rich Results validation here was
+  structural (script-asserted; no Google API in CI) — run the live test at
+  search.google.com/test/rich-results on the deployed URLs as a launch step.
