@@ -11,6 +11,7 @@ import { business } from "@/data/business";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 export const alt = `${business.name} — pool cleaning and service in ${business.serviceAreaLabel}`;
 
 export default function OpengraphImage() {
