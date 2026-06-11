@@ -25,7 +25,7 @@ export function PostCard({ post }: { post: BlogPost }) {
         <CategoryChip slug={post.category} />
         <PostDate
           iso={post.datePublished}
-          className="text-xs font-semibold text-charcoal/60"
+          className="text-xs font-semibold text-charcoal/70"
         />
       </div>
       <h3 className="mt-3 font-display text-display-sm text-falcon-navy">

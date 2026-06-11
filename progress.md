@@ -226,3 +226,42 @@
   - Confirm no invented facts slipped into post copy (especially the cost post's market
     ranges) and that "Beat the Heat"/Poolwerx phrasing stays absent after any copy edits.
   - sitemap lastmod only on blog posts (deliberate — don't fake dates elsewhere).
+
+## 2026-06-10 — Phase 6: QA, Polish & Final Review (Tomás) — IN REVIEW (CTO sign-off)
+- Production build passes (34 pages); all 27 HTML routes crawled at 2 viewports;
+  **zero broken internal links** (wget spider + squirrelscan + scripted href checks).
+- Full evidence: `qa-report.md` + `qa-evidence/` (60+ screenshots, visual-audit.md,
+  a11y-audit.md, audit-data.json with per-route scripted checks).
+- SEO playbook cross-check (§2 of qa-report.md): every checklist item passes or is a
+  documented honest TODO-CONFIRM gap (titles >60 chars match the playbook's own templates;
+  BlogPosting image / Organization logo await real assets).
+- Phase 5's QA asks all covered: titles/metas verified against §3 templates; JSON-LD
+  schema-validated (live Rich Results test still needs the deployed URL); blog filter uses
+  real buttons with aria-pressed + aria-live and posts are prerendered (JS-off safe); cost
+  post framing verified ("market figures … not anyone's price list", "not our rate card");
+  zero Poolwerx phrasing in output.
+- **Fixed this phase:** /privacy-policy/ was still a publicly visible Phase-3 placeholder →
+  real policy copy (TODO-CONFIRM legal review); aria-controls="mobile-nav" pointed at a
+  conditionally-rendered element → always-in-DOM + hidden; mobile call bar → `inert`;
+  4 AA contrast failures fixed (Most-popular badge white-on-coral 3.26:1 → navy;
+  text-charcoal/60 → /70 in Plans, contact, blog cards); favicon added (app/icon.svg);
+  sitewide og:image/twitter:image added (app/opengraph-image.tsx, build-time brand card —
+  CTO supplied the force-static fix); BlogPosting publisher inlined (was unresolvable @id);
+  homepage meta description 161 → 158 chars.
+- Post-fix verification: **axe-core WCAG 2.1 A/AA — zero violations** on all 8 templates at
+  390px and 1440px; squirrelscan 52 → 63 (Accessibility 92→99, Core SEO 82→86; remaining
+  deductions are localhost-HTTP artifacts — HTTPS/compression/caching come from hosting).
+- Verified: tel:+19566775087 click-to-call on every exported page; zero invented facts in
+  rendered HTML (no addresses/emails/hours — grep-asserted); Leaflet map loads tiles + 3
+  pins with zero console errors (screenshot-stitching made it look stuck; it isn't).
+- **Escalations for CTO (qa-report.md §6–7):** (1) placeholder domain falconpoolservices.com
+  is a LIVE WordPress site today — confirm ownership/domain before launch (one-line change
+  in data/business.ts); (2) privacy policy needs legal review; (3) contact form has no
+  endpoint yet (honest click-to-call fallback active); (4) host must serve out/ over HTTPS
+  with the exported 404.html (qa-report.md §7).
+- Process notes: mid-phase the CTO merged the in-progress work to GitHub main (PR #1) for a
+  client demo; the contrast/meta/privacy fixes landed after that merge on `website-dev` —
+  **re-merge to update the demo**. Both QA subagents (Evidence Collector, Accessibility
+  Auditor) died mid-run (session limit / stream idle) but left raw data; lead synthesized
+  their reports and completed all verification inline.
+- Task left in Review for CTO sign-off per phase contract.

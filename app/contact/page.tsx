@@ -71,7 +71,7 @@ export default function ContactPage() {
               <PhoneIcon className="size-7" />
             </span>
             <span>
-              <span className="block text-sm font-bold tracking-wide text-charcoal/60 uppercase">
+              <span className="block text-sm font-bold tracking-wide text-charcoal/70 uppercase">
                 Fastest way to reach us
               </span>
               <span className="block font-display text-display-sm text-falcon-navy sm:text-display">

@@ -11,8 +11,10 @@ import { business, cta } from "@/data/business";
  */
 
 function PopularBadge() {
+  // navy, not coral, behind 12px text: white-on-coral is 3.26:1, under the
+  // 4.5:1 AA minimum — the card's coral outline keeps the accent.
   return (
-    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-sunset-coral px-3 py-0.5 text-xs font-bold tracking-wide text-white uppercase">
+    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-falcon-navy px-3 py-0.5 text-xs font-bold tracking-wide text-white uppercase">
       Most popular
     </span>
   );
@@ -72,7 +74,7 @@ export function PlanComparison() {
               {plan.tagline}
             </p>
             {plan.buildsOn && (
-              <p className="mt-4 text-sm font-bold text-charcoal/60">
+              <p className="mt-4 text-sm font-bold text-charcoal/70">
                 {plan.buildsOn}
               </p>
             )}
