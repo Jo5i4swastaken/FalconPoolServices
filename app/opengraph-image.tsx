@@ -1,5 +1,17 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { business } from "@/data/business";
+
+/**
+ * The brand mark, inlined as a data URI. Read from the same public/logo.svg the
+ * header and favicon use, so the logo only ever has to be replaced in one file.
+ * Safe to read from disk here: this route is force-static and runs at build
+ * time, in Node.
+ */
+const logoDataUri = `data:image/svg+xml;base64,${readFileSync(
+  join(process.cwd(), "public", "logo.svg")
+).toString("base64")}`;
 
 /**
  * Sitewide default OG/Twitter image (playbook §9: "Open Graph + Twitter Card
@@ -35,16 +47,10 @@ export default function OpengraphImage() {
           padding: 80,
         }}
       >
-        {/* droplet mark (same geometry as app/icon.svg / DropletIcon) */}
-        <svg width="96" height="96" viewBox="0 0 32 32">
-          <path
-            d="M16 6c4.66 5.6 8 9.86 8 14a8 8 0 0 1-16 0c0-4.14 3.34-8.4 8-14Z"
-            fill="none"
-            stroke="#4fc9e8"
-            strokeWidth="2.6"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {/* falcon-in-droplet brand mark (public/logo.svg) */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- satori renders
+            plain <img>; next/image has no meaning inside an ImageResponse. */}
+        <img src={logoDataUri} width={120} height={160} alt="" />
         <div style={{ display: "flex", fontSize: 76, fontWeight: 800 }}>
           {business.name}
         </div>

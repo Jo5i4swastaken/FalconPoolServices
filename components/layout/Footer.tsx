@@ -4,7 +4,8 @@ import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { DropletIcon, PhoneIcon } from "@/components/ui/icons";
+import { PhoneIcon } from "@/components/ui/icons";
+import { Logo } from "@/components/ui/Logo";
 
 const companyLinks = [
   { href: "/guarantee/", label: "Our Guarantee" },
@@ -25,7 +26,7 @@ export function Footer() {
       <Container className="grid gap-10 py-14 sm:py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2 rounded-pebble">
-            <DropletIcon className="size-6 text-splash-aqua" />
+            <Logo className="h-9 w-auto" />
             <span className="font-display text-xl font-extrabold tracking-tight">
               {firstWord}{" "}
               <span className="text-splash-aqua">{restWords.join(" ")}</span>

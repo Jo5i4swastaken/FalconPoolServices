@@ -85,8 +85,9 @@ export function organizationJsonLd(): Record<string, unknown> {
     telephone: formatTelephone(business.phone.e164),
     // RGV service area is a confirmed fact (data/business.ts).
     areaServed: { "@type": "Place", name: "Rio Grande Valley, TX" },
-    // TODO-CONFIRM logo — OMITTED: no logo asset exists yet (playbook §5.1
-    // marks it TODO); add the absolute URL once a real file ships.
+    // Absolute URL required here (playbook §5.1) — relative paths are not
+    // resolvable by consumers that read the node out of page context.
+    logo: `${business.domain}/logo.svg`,
     // TODO-CONFIRM sameAs — OMITTED: no Facebook/Instagram/GBP profile URLs
     // confirmed; never link invented profiles.
   };
@@ -182,13 +183,13 @@ export function blogPostingJsonLd(post: BlogPost): Record<string, unknown> {
     // Inline name/url (not a bare @id ref): the Organization node lives only
     // on the homepage, so validators reading the post page alone can't
     // resolve the reference — they require publisher.name on the spot.
-    // TODO-CONFIRM logo — OMITTED here for the same reason it is omitted in
-    // organizationJsonLd(): no logo asset exists yet.
+    // publisher.logo is inlined for the same reason as name/url above.
     publisher: {
       "@type": "Organization",
       "@id": `${business.domain}/#organization`,
       name: business.name,
       url: `${business.domain}/`,
+      logo: `${business.domain}/logo.svg`,
     },
     // Category display name (data/blog.ts registry), e.g. "Seasonal & Storms".
     articleSection: getCategory(post.category)?.name ?? post.category,

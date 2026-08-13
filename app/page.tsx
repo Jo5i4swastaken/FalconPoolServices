@@ -22,7 +22,8 @@ import { getPostBySlug, postPath, type BlogPost } from "@/data/blog";
 // locked cta.quote label).
 export const metadata = pageMetadata({
   title: "Pool Cleaning & Repair in the Rio Grande Valley, TX",
-  description: `Weekly pool cleaning, green pool cleanup, and equipment repair across McAllen, Edinburg, and Mission. Call ${business.name} at ${business.phone.display} for a free quote.`,
+  // "&" not ", and": 157 chars — inside the §3 150–160 description budget.
+  description: `Weekly pool cleaning, green pool cleanup, and equipment repair across McAllen, Edinburg & Mission. Call ${business.name} at ${business.phone.display} for a free quote.`,
   path: "/",
 });
 
