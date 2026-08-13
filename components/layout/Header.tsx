@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { business, cta } from "@/data/business";
 import { Button } from "@/components/ui/Button";
-import { DropletIcon, PhoneIcon } from "@/components/ui/icons";
+import { PhoneIcon } from "@/components/ui/icons";
+import { Logo } from "@/components/ui/Logo";
 import { MobileNav } from "@/components/layout/MobileNav";
 
 export type NavLink = { href: string; label: string };
@@ -22,14 +23,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-falcon-navy text-white shadow-header [&_:focus-visible]:outline-splash-aqua">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        {/* TODO-CONFIRM: no logo asset exists yet (blueprint §4.2 falcon
-            mark) — text wordmark with droplet stand-in until brand assets
-            are confirmed. */}
+        {/* Brand lockup: falcon-in-droplet mark + wordmark (blueprint §4.2).
+            On the navy bar the mark's navy fill drops away and the aqua
+            linework carries it. */}
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2 rounded-pebble"
         >
-          <DropletIcon className="size-6 text-splash-aqua" />
+          <Logo className="h-9 w-auto" />
           <span className="font-display text-xl font-extrabold tracking-tight">
             {firstWord}{" "}
             <span className="text-splash-aqua">{restWords.join(" ")}</span>
